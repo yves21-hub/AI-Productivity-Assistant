@@ -67,10 +67,9 @@ function ChatPage() {
     setInput("");
   };
 
-  const textOf = (parts: { type: string }[]) =>
-    parts
-      .map((p) => (p.type === "text" ? (p as { text: string }).text : ""))
-      .join("");
+  const textOf = (parts: Array<{ type: string; text?: string }>) =>
+    parts.map((p) => (p.type === "text" ? (p.text ?? "") : "")).join("");
+
 
   return (
     <div className="mx-auto flex h-[calc(100vh-9.5rem)] max-w-3xl flex-col px-4 py-6">
