@@ -76,15 +76,15 @@ function ChatPage() {
       <Conversation className="min-h-0 flex-1">
         <ConversationContent>
           {messages.length === 0 ? (
-            <ConversationEmptyState
-              icon={
-                <div className="grid size-12 place-items-center rounded-2xl bg-[image:var(--gradient-primary)] text-primary-foreground">
-                  <Bot className="size-6" />
-                </div>
-              }
-              title="Ask Nexa anything about work"
-              description="Emails, meetings, prioritisation, difficult conversations — start with a prompt below."
-            >
+            <ConversationEmptyState>
+              <div className="grid size-12 place-items-center rounded-2xl bg-[image:var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-glow)]">
+                <Bot className="size-6" />
+              </div>
+              <h1 className="mt-4 text-lg font-semibold">Ask Nexa anything about work</h1>
+              <p className="max-w-sm text-sm text-muted-foreground">
+                Emails, meetings, prioritisation, difficult conversations — start with a prompt
+                below.
+              </p>
               <div className="mt-4 flex flex-wrap justify-center gap-2">
                 {SUGGESTIONS.map((s) => (
                   <Button key={s} variant="outline" size="sm" onClick={() => send(s)}>
@@ -93,6 +93,7 @@ function ChatPage() {
                 ))}
               </div>
             </ConversationEmptyState>
+
           ) : (
             messages.map((message) => {
               const text = textOf(message.parts as { type: string }[]);
